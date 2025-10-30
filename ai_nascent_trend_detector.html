@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Nascent Trend Detector App</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        
+        /* Navigation styles */
+        .nav-link {
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            color: #475569; /* slate-600 */
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-link:hover {
+            background-color: #e2e8f0; /* slate-200 */
+            color: #1e293b; /* slate-800 */
+        }
+        .nav-link.active {
+            background-color: #4f46e5; /* indigo-600 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Page content container */
+        .page-content {
+            display: none; /* Hidden by default */
+        }
+        .page-content.active {
+            display: block; /* Shown when active */
+        }
+
+        /* Style for the modal backdrop */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* Style for the modal content */
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+            max-width: 500px;
+            width: 90%;
+        }
+        .modal-backdrop.show .modal-content {
+            transform: scale(1);
+        }
+
+        /* Simple animation for cards */
+        .card-hover {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800 p-4 md:p-8">
+
+    <!-- Header & Navigation -->
+    <div class="max-w-7xl mx-auto mb-6">
+        <div class="bg-white rounded-lg shadow-md p-4 flex flex-col md:flex-row justify-between items-center">
+            <!-- Logo/Title -->
+            <div class="mb-4 md:mb-0">
+                <h1 class="text-2xl font-bold text-slate-900">AI Nascent Trend Detector</h1>
+                <p class="text-sm text-slate-500">Hypothetical Conglomerate - Management App</p>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex space-x-2" id="main-nav">
+                <button class="nav-link active" onclick="showPage('page-home', this)">Home</button>
+                <button class="nav-link" onclick="showPage('page-deep-dive', this)">Deep Dive</button>
+                <button class="nav-link" onclick="showPage('page-ranking', this)">Velocity Ranking</button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- ======================= -->
+        <!-- PAGE 1: HOME              -->
+        <!-- ======================= -->
+        <div id="page-home" class="page-content active">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Left Column: Top Trends -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-semibold text-slate-900 mb-4">Top Nascent Trends (Today)</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Trend Card 1 -->
+                            <div class="p-4 border border-slate-200 rounded-lg card-hover">
+                                <span class="text-xs font-semibold uppercase text-blue-500">Rank 1</span>
+                                <h3 class="text-lg font-bold text-slate-800 mt-1">Balletcore</h3>
+                                <p class="text-sm text-slate-500 mt-1">Clusters: 'wrap tops', 'ribbons', 'pale pink'</p>
+                                <div class="mt-3">
+                                    <span class="text-xl font-bold text-green-600">+420%</span>
+                                    <span class="text-sm text-slate-500 ml-1">Velocity (7-day)</span>
+                                </div>
+                            </div>
+                            <!-- Trend Card 2 -->
+                            <div class="p-4 border border-slate-200 rounded-lg card-hover">
+                                <span class="text-xs font-semibold uppercase text-blue-500">Rank 2</span>
+                                <h3 class="text-lg font-bold text-slate-800 mt-1">Handmade Beading</h3>
+                                <p class="text-sm text-slate-500 mt-1">Clusters: 'custom', 'beads', 'phone charm'</p>
+                                <div class="mt-3">
+                                    <span class="text-xl font-bold text-green-600">+310%</span>
+                                    <span class="text-sm text-slate-500 ml-1">Velocity (7-day)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Data Sources -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-semibold text-slate-900 mb-4">Live Data Ingestion Pipeline</h2>
+                        <p class="text-sm text-slate-500 mb-4">Monitoring non-mainstream sources for leading indicators. <br> 1,540 posts ingested in last hour.</p>
+                        <div class="space-y-4">
+                            <!-- Source 1: Reddit -->
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-full bg-orange-100 text-orange-600">
+                                    <svg class_="" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 000 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="font-semibold text-slate-800">Reddit API</h4>
+                                    <p class="text-sm text-slate-500">Monitoring 15 subreddits (r/fashion, r/sewing...)</p>
+                                </div>
+                            </div>
+                            <!-- Source 2: Depop/Etsy -->
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-full bg-teal-100 text-teal-600">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="font-semibold text-slate-800">Depop & Etsy</h4>
+                                    <p class="text-sm text-slate-500">Scanning 'handmade' & 'vintage' new listings</p>
+                                </div>
+                            </div>
+                            <!-- Source 3: Nano-Influencers -->
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-full bg-purple-100 text-purple-600">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.5 6.5a.5.5 0 01.5.5v10a.5.5 0 01-.5.5h-11a.5.5 0 01-.5-.5v-10a.5.5 0 01.5-.5h11zM12 12a3 3 0 100-6 3 3 0 000 6z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6h.01"></path></svg>
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="font-semibold text-slate-800">Nano-Influencers</h4>
+                                    <p class="text-sm text-slate-500">Parsing public posts (<10k followers)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- PAGE 2: DEEP DIVE         -->
+        <!-- ======================= -->
+        <div id="page-deep-dive" class="page-content">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Tool 2: Topic & Sentiment Modeler -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-4">Tool 2: Topic & Sentiment Modeler</h2>
+                    <p class="text-sm text-slate-500 mb-4">Simulating the AI's analysis of text data. Select a trend to see its clustered topics and sentiment.</p>
+                    
+                    <label for="trend-select" class="block text-sm font-medium text-slate-700">Select Trend to Analyze:</label>
+                    <select id="trend-select" onchange="analyzeTrend()" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-slate-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                        <option value="none" selected>-- Select a Trend --</option>
+                        <option value="balletcore">Balletcore</option>
+                        <option value="y2k">Y2K Low Rise</option>
+                    </select>
+
+                    <div id="topic-analysis-output" class="mt-4 p-4 bg-slate-50 rounded-lg min-h-[150px]">
+                        <p class="text-slate-400 text-sm">Analysis will appear here...</p>
+                    </div>
+                </div>
+
+                <!-- Tool 3: Computer Vision Detector -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-4">Tool 3: Computer Vision (YOLOv8)</h2>
+                    <p class="text-sm text-slate-500 mb-4">Simulating the AI's analysis of image data. Click "Scan" to detect attributes on a sample image.</p>
+                    
+                    <div class="flex justify-center mb-4">
+                        <img src="https://placehold.co/400x300/e2e8f0/64748b?text=Sample+Image+Listing" alt="Sample garment" class="rounded-lg shadow-sm" id="vision-image">
+                    </div>
+                    
+                    <button onclick="scanImage()" class="w-full bg-indigo-600 text-white px-4 py-2 rounded-md font-medium hover:bg-indigo-700 transition-colors">
+                        Scan Image for Attributes
+                    </button>
+
+                    <div id="vision-output" class="mt-4 p-4 bg-slate-50 rounded-lg min-h-[150px]">
+                        <p class="text-slate-400 text-sm">Detected attributes will appear here...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- PAGE 3: VELOCITY RANKING  -->
+        <!-- ======================= -->
+        <div id="page-ranking" class="page-content">
+            <div class="max-w-7xl mx-auto bg-white rounded-lg shadow-xl p-6 md:p-8">
+                <!-- Header Section -->
+                <div class="border-b border-slate-200 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">Full Velocity Score Ranking</h1>
+                        <p class="text-sm md:text-base text-slate-500 mt-1">Full list of all 49 monitored trends, ranked by velocity.</p>
+                    </div>
+                    <div class="text-sm text-slate-500 mt-3 sm:mt-0">
+                        Last Updated: <span id="last-updated" class="font-medium text-slate-600"></span>
+                    </div>
+                </div>
+
+                <!-- Main Content: Trend Table -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200" id="trend-table">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider cursor-pointer" onclick="sortTable(0)">Rank</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Nascent Trend</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider cursor-pointer" onclick="sortTable(2)">Velocity Score (1-10)</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Action</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-slate-200" id="table-body">
+                            <!-- Data will be dynamically inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal for "Review" Action -->
+    <div id="review-modal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-slate-900">Review: <span id="modal-trend-name"></span></h2>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-3xl leading-none">&times;</button>
+            </div>
+            <p class="text-slate-600 mb-4">This trend shows high velocity. This action would typically route this trend to the design and supply chain teams for a 1,000-unit test batch review.</p>
+            <div class="bg-slate-50 p-4 rounded-lg">
+                <h4 class="font-semibold text-slate-800 mb-2">Key Data Points</h4>
+                <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
+                    <li>Text Velocity: <span id="modal-text-v" class="font-medium"></span> (40% weight)</li>
+                    <li>Image Velocity: <span id="modal-img-v" class="font-medium"></span> (40% weight)</li>
+                    <li>Sentiment Score: <span id="modal-sentiment" class="font-medium"></span> (20% weight)</li>
+                </ul>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeModal()" class="bg-slate-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-600 transition-colors">Close</button>
+                <button onclick="closeModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition-colors ml-3">Approve for Test Batch</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === NAVIGATION SCRIPT ===
+        const navLinks = document.querySelectorAll('#main-nav .nav-link');
+        const pages = document.querySelectorAll('.page-content');
+
+        function showPage(pageId, clickedLink) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            // Deactivate all links
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Show the target page
+            document.getElementById(pageId).classList.add('active');
+            // Activate the clicked link
+            clickedLink.classList.add('active');
+        }
+
+        // === PAGE 2: DEEP DIVE SCRIPT ===
+        
+        function analyzeTrend() {
+            const select = document.getElementById('trend-select');
+            const output = document.getElementById('topic-analysis-output');
+            const selectedValue = select.value;
+
+            let html = '';
+            if (selectedValue === 'balletcore') {
+                html = `
+                    <h5 class="font-semibold text-slate-800">Analysis: "Balletcore"</h5>
+                    <ul class="list-disc list-inside text-sm text-slate-600 mt-2 space-y-1">
+                        <li><strong>Clustered Topics:</strong> 'wrap tops', 'ribbons', 'pale pink', 'flats'</li>
+                        <li><strong>Sentiment Score:</strong> 9.0 (Overwhelmingly Positive)</li>
+                        <li><strong>Slang Detected:</strong> 'dreamy', 'obsessed', 'perfect'</li>
+                    </ul>
+                `;
+            } else if (selectedValue === 'y2k') {
+                html = `
+                    <h5 class="font-semibold text-slate-800">Analysis: "Y2K Low Rise"</h5>
+                    <ul class="list-disc list-inside text-sm text-slate-600 mt-2 space-y-1">
+                        <li><strong>Clustered Topics:</strong> 'low rise jeans', 'y2k', 'mcbling'</li>
+                        <li><strong>Sentiment Score:</strong> 3.0 (Largely Negative/Fading)</li>
+                        <li><strong>Slang Detected:</strong> 'cringe', 'over it', 'cheap'</li>
+                    </ul>
+                `;
+            } else {
+                html = '<p class="text-slate-400 text-sm">Analysis will appear here...</p>';
+            }
+            output.innerHTML = html;
+        }
+
+        function scanImage() {
+            const output = document.getElementById('vision-output');
+            const image = document.getElementById('vision-image');
+            
+            // Update image to simulate a real one
+            image.src = 'https://placehold.co/400x300/fde68a/854d0e?text=Sample+Scan:+Lavender+Pants';
+
+            output.innerHTML = `
+                <h5 class="font-semibold text-slate-800">Attributes Detected (Simulated)</h5>
+                <ul class="list-disc list-inside text-sm text-slate-600 mt-2 space-y-1">
+                    <li class="font-medium text-green-700">[label: 'cargo-pocket'] (Confidence: 92%)</li>
+                    <li class="font-medium text-green-700">[label: 'lavender_color'] (Confidence: 98%)</li>
+                    <li class="font-medium text-green-700">[label: 'cropped_silhouette'] (Confidence: 81%)</li>
+                    <li class="font-medium text-slate-600">[label: 'denim_fabric'] (Confidence: 65%)</li>
+                </ul>
+            `;
+        }
+
+
+        // === PAGE 3: VELOCITY RANKING SCRIPT ===
+
+        // Mock data for all 49 trends
+        const trendData = [
+            { rank: 1, trend: "Balletcore", score: 9.2, action: "Review for Test Batch", textV: "9.5", imgV: "9.0", sentiment: "9.0 (Positive)" },
+            { rank: 2, trend: "Handmade Beading", score: 8.5, action: "Review for Test Batch", textV: "8.0", imgV: "9.0", sentiment: "8.8 (Positive)" },
+            { rank: 3, trend: "Lavender Cargo Pants", score: 7.9, action: "Monitor", textV: "7.5", imgV: "8.5", sentiment: "8.0 (Positive)" },
+            { rank: 4, trend: "Gorpcore (Utility Vests)", score: 7.1, action: "Monitor", textV: "6.8", imgV: "7.5", sentiment: "7.5 (Neutral)" },
+            { rank: 5, trend: "Metallic Weave Fabric", score: 6.4, action: "Monitor", textV: "6.0", imgV: "7.0", sentiment: "6.5 (Neutral)" },
+            { rank: 6, trend: "Cyber Y2K", score: 4.5, action: "Monitor", textV: "4.0", imgV: "5.0", sentiment: "5.5 (Neutral)" },
+            // Auto-generated data for ranks 7-47
+            ...Array.from({length: 41}, (_, i) => {
+                const rank = i + 7;
+                const score = 4.4 - (i * 0.1);
+                return {
+                    rank: rank,
+                    trend: `Monitored Trend #${i+1}`,
+                    score: score,
+                    action: score > 2.5 ? "Monitor" : "Deprioritize / Cancel",
+                    textV: (score * 0.9).toFixed(1),
+                    imgV: (score * 1.1).toFixed(1),
+                    sentiment: `${(score * 1.2).toFixed(1)} (Neutral)`
+                }
+            }),
+            { rank: 48, trend: "Y2K Low Rise", score: 2.1, action: "Deprioritize / Cancel", textV: "2.5", imgV: "1.5", sentiment: "3.0 (Negative)" },
+            { rank: 49, trend: "Cottagecore (Fading)", score: 1.8, action: "Deprioritize / Cancel", textV: "1.5", imgV: "2.0", sentiment: "2.5 (Negative)" },
+        ];
+
+
+        // Function to populate the table
+        function populateTable() {
+            const tableBody = document.getElementById('table-body');
+            if (!tableBody) return; // Don't run if not on the ranking page
+            
+            tableBody.innerHTML = ''; // Clear existing rows
+            trendData.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-slate-50 transition-colors';
+                
+                // Get color classes for score
+                let scoreColorClass = 'text-slate-700';
+                if (item.score >= 8.0) {
+                    scoreColorClass = 'text-green-600 font-bold';
+                } else if (item.score >= 6.0) {
+                    scoreColorClass = 'text-yellow-600 font-medium';
+                } else if (item.score < 3.0) {
+                    scoreColorClass = 'text-red-600 font-medium';
+                }
+
+                // Get color classes for action
+                let actionClasses = 'px-3 py-1.5 inline-flex text-xs leading-5 font-semibold rounded-full';
+                if (item.action === "Review for Test Batch") {
+                    actionClasses += ' bg-blue-100 text-blue-800';
+                } else if (item.action === "Monitor") {
+                    actionClasses += ' bg-gray-100 text-gray-800';
+                } else {
+                    actionClasses += ' bg-red-100 text-red-800';
+                }
+
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">${item.rank}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">${item.trend}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm ${scoreColorClass}">${item.score.toFixed(1)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <span class="${actionClasses}">
+                            ${item.action}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        ${item.action === "Review for Test Batch" ? 
+                            `<button onclick='openModal(${JSON.stringify(item)})' class="text-indigo-600 hover:text-indigo-900">Review</button>` : 
+                            `<span class="text-slate-400">N/A</span>`
+                        }
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Function to set the "Last Updated" timestamp
+        function setLastUpdated() {
+            const timestampEl = document.getElementById('last-updated');
+            if (!timestampEl) return;
+            const now = new Date();
+            timestampEl.textContent = now.toLocaleString();
+        }
+
+        // Sorting functionality
+        let sortAsc = true;
+        let currentSortCol = 0;
+
+        function sortTable(colIndex) {
+            if (currentSortCol === colIndex) {
+                sortAsc = !sortAsc;
+            } else {
+                sortAsc = true;
+                currentSortCol = colIndex;
+            }
+
+            const key = colIndex === 0 ? 'rank' : 'score';
+            
+            trendData.sort((a, b) => {
+                if (a[key] < b[key]) return sortAsc ? -1 : 1;
+                if (a[key] > b[key]) return sortAsc ? 1 : -1;
+                return 0;
+            });
+            
+            populateTable();
+        }
+
+        // Modal functions
+        const modal = document.getElementById('review-modal');
+        function openModal(item) {
+            document.getElementById('modal-trend-name').textContent = item.trend;
+            document.getElementById('modal-text-v').textContent = item.textV;
+            document.getElementById('modal-img-v').textContent = item.imgV;
+            document.getElementById('modal-sentiment').textContent = item.sentiment;
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+        }
+
+        // Close modal if backdrop is clicked
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Initial setup on window load
+        window.onload = () => {
+            // Check which page is active and run its setup
+            if (document.getElementById('page-ranking').classList.contains('active')) {
+                populateTable();
+                setLastUpdated();
+            }
+            // Add listeners or setup for other pages if needed
+        };
+
+        // Re-run setup when page changes
+        const originalShowPage = showPage;
+        showPage = (pageId, clickedLink) => {
+            originalShowPage(pageId, clickedLink);
+            
+            // If switching to the ranking page, populate its table
+            if (pageId === 'page-ranking') {
+                populateTable();
+                setLastUpdated();
+            }
+            // If switching to the deep-dive page, reset its state
+            if (pageId === 'page-deep-dive') {
+                document.getElementById('trend-select').value = 'none';
+                document.getElementById('topic-analysis-output').innerHTML = '<p class="text-slate-400 text-sm">Analysis will appear here...</p>';
+                document.getElementById('vision-image').src = 'https://placehold.co/400x300/e2e8f0/64748b?text=Sample+Image+Listing';
+                document.getElementById('vision-output').innerHTML = '<p class="text-slate-400 text-sm">Detected attributes will appear here...</p>';
+            }
+        };
+
+    </script>
+</body>
+</html>
